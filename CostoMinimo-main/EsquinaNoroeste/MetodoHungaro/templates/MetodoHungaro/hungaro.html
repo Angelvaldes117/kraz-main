@@ -1,0 +1,52 @@
+{% extends "problem_solver/base.html" %}
+{% block content %}
+
+<div class="bg-white p-6 rounded-lg shadow-md mb-8">
+    <h2 class="text-xl font-bold text-indigo-800 text-center mb-4">Resolver Problema - Método Húngaro</h2>
+    
+    <div class="flex justify-center mb-6">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-1a1 1 0 001-1v-4m-4 4h4v4m-4-4h-4v-4" />
+            </svg>
+            Método: Húngaro
+        </span>
+    </div>
+
+    <div class="bg-indigo-50 p-6 rounded-lg">
+        <h3 class="text-lg font-semibold text-indigo-700 mb-4">Paso 1: Definir dimensiones del problema</h3>
+        
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            <input type="hidden" name="step" value="1">
+            
+            <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+                <div>
+                    <label for="id_n" class="block text-sm font-medium text-gray-700 mb-2">Tamaño de la matriz (n x n)</label>
+                    <div class="relative">
+                        {{ form.n }}
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+                    {% if form.n.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.n.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="pt-4">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300 transform hover:scale-105 flex items-center justify-center">
+                    Continuar
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

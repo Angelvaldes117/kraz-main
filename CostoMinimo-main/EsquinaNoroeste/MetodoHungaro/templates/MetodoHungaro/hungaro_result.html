@@ -1,0 +1,193 @@
+{% extends "MetodoHungaro/base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Método Húngaro</h2>
+
+    <!-- Tabla Original -->
+    <div class="final-assignment">
+        <h3>📊 Tabla Original con Mínimos por Fila</h3>
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th>Empleado \ Tarea</th>
+                    {% for col_label in columnas_etiquetas %}
+                        <th>{{ col_label }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in tabla_original %}
+                    <tr>
+                        <th>{{ fila.etiqueta }}</th>
+                        {% for celda in fila.celdas %}
+                            <td {% if celda.es_minimo %}class="min-fila"{% endif %}>
+                                {{ celda.valor }}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pasos -->
+    <h3>🔄 Pasos del Método Húngaro</h3>
+    {% for paso in pasos_procesados %}
+    <div class="step">
+        <div class="step-title">{{ paso.titulo }}</div>
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    {% for col_label in paso.columnas %}
+                        <th>{{ col_label }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in paso.filas %}
+                    <tr>
+                        <th>{{ fila.etiqueta }}</th>
+                        {% for celda in fila.celdas %}
+                            <td 
+                                {% if paso.titulo == "Paso 3: Asignación de ceros" and celda.valor == 0 %}
+                                    class="cero"
+                                {% endif %}
+                                {% if celda.asignada %}
+                                    class="assigned"
+                                {% endif %}
+                            >
+                                {{ celda.valor }}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+
+    <div class="cost">💰 Costo mínimo: {{ resultado.costo_total }}</div>
+
+    <div class="navigation">
+        <a href="{% url 'hungaro' %}"><button>Resolver otro problema</button></a>
+        <div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+    }
+    h2 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    h3 {
+        color: #2980b9;
+        margin-top: 30px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+        border: 1px solid #e0e0e0;
+    }
+
+    th {
+        background-color: #f8f9fa;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+
+    .matrix-table th:first-child {
+        background-color: #e9ecef;
+    }
+
+    .assigned {
+        background-color: #d1ecf1;
+        color: #0c5460;
+        font-weight: bold;
+    }
+
+    .cero {
+        background-color: #e3f2fd;
+        color: #1976d2;
+        font-weight: bold;
+    }
+
+    .min-fila {
+        background-color: #d4edda;
+        color: #155724;
+        font-weight: bold;
+    }
+
+    .final-assignment {
+        background-color: #e8f4fc;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .cost {
+        font-weight: bold;
+        color: #e74c3c;
+        font-size: 1.3em;
+        margin: 25px 0;
+        text-align: center;
+    }
+
+    .step {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        border: 1px solid #eee;
+    }
+
+    .step-title {
+        font-weight: bold;
+        margin-bottom: 12px;
+        color: #2980b9;
+        font-size: 1.1em;
+    }
+
+    button {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background-color: #2980b9;
+    }
+
+    a {
+        color: #3498db;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+{% endblock %}
